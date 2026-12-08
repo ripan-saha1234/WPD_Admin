@@ -8,6 +8,8 @@ import DocumentIngestionTab from './tabs/DocumentIngestionTab';
 import TrackedPagesTab from './tabs/TrackedPagesTab';
 import SessionsTab from './tabs/SessionsTab';
 import ServicesCatalogTab from './tabs/ServicesCatalogTab';
+import RetrievalPlaygroundTab from './tabs/RetrievalPlaygroundTab';
+import PromptGuardrailsTab from './tabs/PromptGuardrailsTab';
 
 
 function RagSectionView() {
@@ -46,6 +48,10 @@ function RagSectionView() {
       return <TrackedPagesTab {...commonProps} />;
     case 'hook-messages':
       return <HookMessagesPage {...commonProps} />;
+    case 'retrieval-playground':
+      return <RetrievalPlaygroundTab {...commonProps} />;
+    case 'prompt-guardrails':
+      return <PromptGuardrailsTab {...commonProps} />;
     default:
       return null;
   }

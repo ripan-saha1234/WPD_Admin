@@ -785,3 +785,78 @@ export const refreshAllTrackedPages = async () => {
   return { response: { ok: true }, data: { success: true } };
 };
 
+// ─── Retrieval Playground & Chunk Inspector ─────────────────────────────────
+
+export const runRetrievalPlayground = (payload) =>
+  ragFetch('/admin/documents/playground', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+export const getDocumentChunks = ({ serviceId = '', limit = 100, offset = 0 } = {}) => {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+  });
+  if (serviceId) params.set('service_id', serviceId);
+  return ragFetch(`/admin/documents?${params.toString()}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+};
+
+export const updateDocumentChunk = (chunkId, payload) =>
+  ragFetch(`/admin/documents/chunks/${chunkId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+export const deleteDocumentChunk = (chunkId) =>
+  ragFetch(`/admin/documents/${chunkId}`, {
+    method: 'DELETE',
+    headers: { Accept: 'application/json' },
+  });
+
+// ─── Prompt Versioning & Guardrails ─────────────────────────────────────────
+
+export const getPromptVersions = () =>
+  ragFetch('/admin/prompts/versions', {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+
+export const createPromptVersion = (payload) =>
+  ragFetch('/admin/prompts/versions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+export const activatePromptVersion = (versionId) =>
+  ragFetch(`/admin/prompts/versions/${versionId}/activate`, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+  });
+
+export const updatePromptABTraffic = (versionId, abTrafficPercent) =>
+  ragFetch(`/admin/prompts/versions/${versionId}/ab`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ ab_traffic_percent: abTrafficPercent }),
+  });
+
+export const getGuardrailsConfig = () =>
+  ragFetch('/admin/prompts/guardrails', {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+
+export const updateGuardrailsConfig = (payload) =>
+  ragFetch('/admin/prompts/guardrails', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+

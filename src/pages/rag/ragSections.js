@@ -59,6 +59,20 @@ export const RAG_SECTIONS = [
     description: 'Manage proactive chat widget popup messages that appear to visitors before they open the chat.',
     icon: '💬',
   },
+  {
+    id: 'retrieval-playground',
+    path: 'retrieval-playground',
+    label: 'Retrieval & RAG Playground',
+    description: 'Test live queries, tune top-k and similarity thresholds, inspect chunks, and debug prompts.',
+    icon: '🧪',
+  },
+  {
+    id: 'prompt-guardrails',
+    path: 'prompt-guardrails',
+    label: 'Prompts & Guardrails',
+    description: 'Manage system prompt versions, rollback, A/B traffic split, PII masking, and safety rules.',
+    icon: '🛡️',
+  },
 ];
 
 const LEGACY_PATH_ALIASES = {
